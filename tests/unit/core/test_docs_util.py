@@ -23,6 +23,21 @@ class DocsUtilTests(testtools.TestCase):
         expected_url = self.BASE_URL + "plugins/b101_assert_used.html"
         self.assertEqual(expected_url, get_url("B101"))
 
+    def test_xml_blacklist_calls_bib(self):
+        expected_url = self.BASE_URL + (
+            "blacklists/blacklist_calls.html#b313-b319-xml"
+        )
+        for bid in ("B313", "B314", "B315", "B316", "B317", "B318", "B319"):
+            self.assertEqual(expected_url, get_url(bid))
+
+    def test_snmp_plugin_doc_pages(self):
+        expected = {
+            "B508": "plugins/b508_snmp_insecure_version.html",
+            "B509": "plugins/b509_snmp_weak_cryptography.html",
+        }
+        for bid, path in expected.items():
+            self.assertEqual(self.BASE_URL + path, get_url(bid))
+
     def test_import_call_bib(self):
         expected_url = self.BASE_URL + (
             "blacklists/blacklist_imports.html" "#b413-import-pycrypto"
